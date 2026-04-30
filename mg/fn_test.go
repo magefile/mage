@@ -221,6 +221,20 @@ func TestFNilError(t *testing.T) {
 	}
 }
 
+func TestFPointerArg(t *testing.T) {
+	value := new(int)
+	*value = 1776
+	fn := F(func(i *int) {
+		if *i != 1776 {
+			t.Errorf("Wrong arg, got %d, want 1776", *i)
+		}
+	}, value)
+	err := fn.Run(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestFVariadic(t *testing.T) {
 	fn := F(func(args ...string) {
 		if !reflect.DeepEqual(args, []string{"a", "b"}) {
@@ -299,6 +313,31 @@ func TestFWrongArgType(t *testing.T) {
 	F(func(int) {}, "not an int")
 }
 
+func TestFValueToPointerArg(t *testing.T) {
+	defer func() {
+		r := recover()
+		if r == nil {
+			t.Fatal("expected panic for value arg when pointer expected")
+		}
+	}()
+	i := 1776
+	F(func(*int) {}, i)
+}
+
+func TestFPointerToValueArg(t *testing.T) {
+	defer func() {
+		r := recover()
+		if r == nil {
+			t.Fatal("expected panic for pointer arg when value expected")
+		}
+	}()
+	i := new(int)
+	*i = 1776
+	F(func(int) {}, i)
+}
+
+type Unsupported struct{}
+
 func TestFUnsupportedArgType(t *testing.T) {
 	defer func() {
 		r := recover()
@@ -306,7 +345,7 @@ func TestFUnsupportedArgType(t *testing.T) {
 			t.Fatal("expected panic for unsupported arg type")
 		}
 	}()
-	F(func(*int) {}, (*int)(nil))
+	F(func(*Unsupported) {}, (*Unsupported)(nil))
 }
 
 func TestFTooManyReturns(t *testing.T) {

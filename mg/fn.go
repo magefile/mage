@@ -181,16 +181,24 @@ var (
 	errType   = reflect.TypeOf(func() error { return nil }).Out(0)
 	emptyType = reflect.TypeOf(struct{}{})
 
-	intType    = reflect.TypeOf(int(0))
-	stringType = reflect.TypeOf(string(""))
-	boolType   = reflect.TypeOf(bool(false))
-	durType    = reflect.TypeOf(time.Second)
+	intType       = reflect.TypeOf(int(0))
+	intPtrType    = reflect.TypeOf((*int)(nil))
+	stringType    = reflect.TypeOf(string(""))
+	stringPtrType = reflect.TypeOf((*string)(nil))
+	boolType      = reflect.TypeOf(bool(false))
+	boolPtrType   = reflect.TypeOf((*bool)(nil))
+	durType       = reflect.TypeOf(time.Second)
+	durPtrType    = reflect.TypeOf((*time.Duration)(nil))
 
 	// don't put ctx in here, this is for non-context types.
 	argTypes = map[reflect.Type]bool{
-		intType:    true,
-		boolType:   true,
-		stringType: true,
-		durType:    true,
+		intType:       true,
+		intPtrType:    true,
+		boolType:      true,
+		boolPtrType:   true,
+		stringType:    true,
+		stringPtrType: true,
+		durType:       true,
+		durPtrType:    true,
 	}
 )
