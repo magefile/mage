@@ -294,7 +294,9 @@ func discoverPowerShellProfile() string {
 // bashCompletionScript returns a bash completion script that uses mage -autocomplete.
 func bashCompletionScript(mageBin string) string {
 	return `_mage_completions() {
-    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local LC_ALL=C
+    local line="${COMP_LINE:0:COMP_POINT}"
+    local cur="${line##*[[:space:]]}"
     if [[ "$cur" == -* ]]; then
         local flags="-l -h -v -f -debug -t -d -w -keep -compile -clean -init -version -gocmd -goos -goarch -ldflags -autocomplete -install -multiline"
         COMPREPLY=($(compgen -W "$flags" -- "$cur"))
@@ -302,6 +304,11 @@ func bashCompletionScript(mageBin string) string {
     fi
     local IFS=$'\n'
     COMPREPLY=($(compgen -W "$('` + mageBin + `' -autocomplete 2>/dev/null)" -- "$cur"))
+    # Strip the part up to the last colon, which Readline keeps on the line
+    if [[ $cur == *:* && $COMP_WORDBREAKS == *:* ]]; then
+        local prefix=${cur%"${cur##*:}"}
+        COMPREPLY=("${COMPREPLY[@]#"$prefix"}")
+    fi
 }
 complete -F _mage_completions mage
 `
