@@ -36,7 +36,16 @@ func F(target interface{}, args ...interface{}) Fn {
 	if err != nil {
 		panic(err)
 	}
-	id, err := json.Marshal(args)
+	idArgs := make([]interface{}, len(args))
+	for i, arg := range args {
+		value := reflect.ValueOf(arg)
+		if value.Kind() == reflect.Ptr {
+			idArgs[i] = value.Pointer()
+		} else {
+			idArgs[i] = arg
+		}
+	}
+	id, err := json.Marshal(idArgs)
 	if err != nil {
 		panic(fmt.Errorf("can't convert args into a mage-compatible id for mg.Deps: %w", err))
 	}

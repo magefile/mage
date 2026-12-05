@@ -235,6 +235,21 @@ func TestFPointerArg(t *testing.T) {
 	}
 }
 
+func TestFPointerArgsAreDistinctDependencies(t *testing.T) {
+	var a, b int
+	set := func(i *int) {
+		*i = *i + 1
+	}
+
+	ResetDeps()
+	defer ResetDeps()
+	SerialDeps(F(set, &a), F(set, &b))
+
+	if a != 1 || b != 1 {
+		t.Fatalf("expected both pointers to be updated once, got a=%d, b=%d", a, b)
+	}
+}
+
 func TestFVariadic(t *testing.T) {
 	fn := F(func(args ...string) {
 		if !reflect.DeepEqual(args, []string{"a", "b"}) {
