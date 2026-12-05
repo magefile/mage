@@ -96,7 +96,7 @@ func Clean() error {
 
 var goTools = map[string]string{
 	"lint":       "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0",
-	"goreleaser": "github.com/goreleaser/goreleaser/v2@v2.14.3",
+	"goreleaser": "github.com/goreleaser/goreleaser/v2@v2.20.4",
 }
 
 // Tools installs the dev tools used by mage, such as golangci-lint.
