@@ -95,7 +95,7 @@ func Clean() error {
 }
 
 var goTools = map[string]string{
-	"lint":       "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.11.2",
+	"lint":       "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0",
 	"goreleaser": "github.com/goreleaser/goreleaser/v2@v2.14.3",
 }
 
