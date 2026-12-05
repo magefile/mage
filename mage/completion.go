@@ -294,6 +294,7 @@ func discoverPowerShellProfile() string {
 // bashCompletionScript returns a bash completion script that uses mage -autocomplete.
 func bashCompletionScript(mageBin string) string {
 	return `_mage_completions() {
+    local LC_ALL=C
     local line="${COMP_LINE:0:COMP_POINT}"
     local cur="${line##*[[:space:]]}"
     if [[ "$cur" == -* ]]; then
